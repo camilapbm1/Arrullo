@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arrullo - Cultivo de Flora Colombiana</title>
+  
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Aprende sobre el cultivo de flora colombiana: hortensias, rosas y magnolias. Consejos, cuidados y foro de dudas.">
+  <meta name="keywords" content="Arrullo, plantas, colombia, cultivo, hortensias, rosas, magnolias, PWA, jardinería">
+  
+  <!-- PWA Web App Manifest -->
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#1a1a1a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Arrullo">
+  
+  <!-- Fonts: Playfair Display for headers and Montserrat for clean readable text -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Background container for the fixed pink/black spiral background -->
+  <div class="background-overlay"></div>
+
+  <div class="app-container">
+    
+    <!-- Header with Title & Slogan -->
+    <header class="app-header">
+      <h1 class="logo">Arrullo</h1>
+      <p class="slogan">Aprende sobre el cultivo de flora colombiana</p>
+    </header>
+
+    <!-- Navigation Menu (Using images as buttons) -->
+    <nav class="app-nav">
+      <!-- Orquidea (dudas.jpg) -> Inicio -->
+      <button class="nav-btn active" data-panel="inicio" id="btn-inicio" aria-label="Panel de Inicio">
+        <div class="nav-img-wrapper">
+          <img src="imagenes/dudas.jpg" alt="Orquídea" class="nav-btn-img">
+        </div>
+        <span class="nav-label">Inicio</span>
+      </button>
+
+      <!-- Mariposa (inicio.jpg) -> Cuidados -->
+      <button class="nav-btn" data-panel="cuidados" id="btn-cuidados" aria-label="Panel de Cuidados">
+        <div class="nav-img-wrapper">
+          <img src="imagenes/inicio.jpg" alt="Mariposa" class="nav-btn-img">
+        </div>
+        <span class="nav-label">Cuidados</span>
+      </button>
+
+      <!-- Caracol (cuidados.jpg) -> Dudas -->
+      <button class="nav-btn" data-panel="dudas" id="btn-dudas" aria-label="Panel de Dudas">
+        <div class="nav-img-wrapper">
+          <img src="imagenes/cuidados.jpg" alt="Caracol" class="nav-btn-img">
+        </div>
+        <span class="nav-label">Dudas</span>
+      </button>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="app-content">
+
+      <!-- ================= PANEL INICIO ================= -->
+      <section id="panel-inicio" class="content-panel active">
+        <h2 class="panel-title">Nuestras Flores y Árboles</h2>
+        <p class="panel-subtitle">Selecciona una planta para conocer sus detalles de cultivo en tierras colombianas.</p>
+        
+        <div class="plants-grid">
+          <!-- Hortensias -->
+          <article class="plant-card" data-plant="hortensias">
+            <div class="plant-img-container">
+              <img src="imagenes/hortencias.jpg" alt="Hortensias" class="plant-img">
+              <div class="plant-overlay-hover">
+                <span>Ver cultivo <i class="fa-solid fa-arrow-right"></i></span>
+              </div>
+            </div>
+            <div class="plant-info">
+              <h3>Hortensias</h3>
+              <p class="plant-brief">Flores en forma de esfera, cultivadas con fines de exportación en regiones templadas y frías.</p>
+              <button class="btn btn-primary btn-expand-plant">Detalles de Cultivo</button>
+            </div>
+          </article>
+
+          <!-- Rosas -->
+          <article class="plant-card" data-plant="rosas">
+            <div class="plant-img-container">
+              <img src="imagenes/rosas.jpg" alt="Rosas" class="plant-img">
+              <div class="plant-overlay-hover">
+                <span>Ver cultivo <i class="fa-solid fa-arrow-right"></i></span>
+              </div>
+            </div>
+            <div class="plant-info">
+              <h3>Rosas</h3>
+              <p class="plant-brief">Famosas por sus largos tallos y durabilidad, cultivadas en la Sabana de Bogotá.</p>
+              <button class="btn btn-primary btn-expand-plant">Detalles de Cultivo</button>
+            </div>
+          </article>
+
+          <!-- Magnolias -->
+          <article class="plant-card" data-plant="magnolia">
+            <div class="plant-img-container">
+              <img src="imagenes/magnolia.jpg" alt="Magnolia" class="plant-img">
+              <div class="plant-overlay-hover">
+                <span>Ver cultivo <i class="fa-solid fa-arrow-right"></i></span>
+              </div>
+            </div>
+            <div class="plant-info">
+              <h3>Magnolia</h3>
+              <p class="plant-brief">Árboles ancestrales con flores de gran tamaño, incluyendo especies endémicas colombianas.</p>
+              <button class="btn btn-primary btn-expand-plant">Detalles de Cultivo</button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+
+      <!-- ================= PANEL CUIDADOS ================= -->
+      <section id="panel-cuidados" class="content-panel">
+        <h2 class="panel-title">Guía de Cuidados Esenciales</h2>
+        <p class="panel-subtitle">Explora los cinco aspectos clave para el éxito de tus cultivos.</p>
+
+        <!-- Cuidados Plant Tabs -->
+        <div class="cuidados-tabs-nav">
+          <button class="tab-btn active" data-tab-plant="hortensias">Hortensias</button>
+          <button class="tab-btn" data-tab-plant="rosas">Rosas</button>
+          <button class="tab-btn" data-tab-plant="magnolias">Magnolias</button>
+        </div>
+
+        <!-- Cuidados Content Container -->
+        <div class="cuidados-tab-content">
+          
+          <!-- Hortensias Cuidados -->
+          <div class="cuidados-pane active" id="cuidados-hortensias">
+            <div class="care-grid">
+              <div class="care-card">
+                <div class="care-icon"><i class="fa-solid fa-cloud-sun"></i></div>
+                <h4>1. Clima y luz</h4>
+                <p>Prosperan en climas templados a fríos (entre 15 °C y 20 °C). Ubícalas en lugares con luz filtrada o donde reciban el sol de la mañana y sombra por la tarde, ya que el sol directo fuerte quema sus hojas y flores.</p>
+              </div>
+              <div class="care-card">
+                <div class="care-icon"><i class="fa-solid fa-seedling"></i></div>
+                <h4>2. Suelo y Sustrato</h4>
+                <p>Prefieren suelos ricos en materia orgánica, sueltos y con excelente drenaje para evitar el encharcamiento.</p>
+              </div>
+              <div class="care-card">
+                <div class="care-icon"><i class="fa-solid fa-droplet"></i></div>
+                <h4>3. Riego</h4>
+                <p>Son plantas que necesitan mucha agua. En climas cálidos o secos, mantén la tierra constantemente húmeda (sin llegar a inundar) y riega a primera hora de la mañana o al atardecer.</p>
+              </div>
+              <div class="care-card">
+                <div class="care-icon"><i class="fa-solid fa-flask"></i></div>
+                <h4>4. Fertilización</h4>
+                <p>El abono dependerá del color de flor que desees. Puedes utilizar fertilizantes especializados para acidófilas si buscas intensificar el tono azul de tus plantas.</p>
+              </div>
+              <div class="care-card">
+                <div class="care-icon"><i class="fa-solid fa-scissors"></i></div>
+                <h4>5. Poda</h4>
+                <p>Retira las flores marchitas para estimular nuevos brotes. Se recomienda una poda ligera a finales del invierno o principios de la primavera para dar forma al arbusto.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Rosas Cuidados -->
+          <div class="cuidados-pane" id="cuidados-rosas">
+            <div class="care-grid">
+              <div class="care-card">
+                <div class="care-icon"><i class="fa-solid fa-temperature-half"></i></div>
+                <h4>1. Clima y Temperatura</h4>
+                <p>La temperatura ideal oscila entre los 17°C y 25°C. Requieren abundante luz solar (6 a 8 horas diarias). En regiones frías como Cundinamarca o Boyacá crecen bien al aire libre; en zonas cálidas, se benefician del uso de polisombras.</p>
+              </div>
+              <div class="care-card">
+                <div class="care-icon"><i class="fa-solid fa-cubes"></i></div>
+                <h4>2. Suelo y Nutrición</h4>
+                <p>Prefieren suelos sueltos, orgánicos y con excelente drenaje. El pH ideal debe ser ligeramente ácido (entre 6 y 6.5). Necesitan un plan rico en nitrógeno, fósforo y potasio.</p>
+              </div>
+              <div class="care-card">
+                <div class="care-icon"><i class="fa-solid fa-droplet"></i></div>
+                <h4>3. Riego</h4>
+                <p>Debe ser constante pero moderado. La tierra siempre debe estar ligeramente húmeda, nunca encharcada. En exteriores puede ser necesario regar día de por medio, dependiendo de la época del año.</p>
+              </div>
+              <div class="care-card">
+                <div class="care-icon"><i class="fa-solid fa-scissors"></i></div>
+                <h4>4. Poda y Mantenimiento</h4>
+                <p>Poda de formación: Corta ramas secas/enfermas y flores marchitas para dirigir la energía a nuevos botones. Controla plagas como el mildeo polvoso y los áfidos aplicando preventivos naturales.</p>
+              </div>
+              <div class="care-card">
+                <div class="care-icon"><i class="fa-solid fa-spa"></i></div>
+                <h4>5. Multiplicación</h4>
+                <p>Propagación común por esquejes de 15 cm. Retira las hojas inferiores, impregna la base con hormona de enraizamiento y planta en tierra húmeda hasta que desarrolle raíces.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Magnolias Cuidados -->
+          <div class="cuidados-pane" id="cuidados-magnolias">
+            <div class="care-grid">
+              <div class="care-card">
+                <div class="care-icon"><i class="fa-solid fa-wind"></i></div>
+                <h4>1. Ubicación y Clima</h4>
+                <p>Prefieren zonas húmedas con climas que oscilen entre los 15 °C y 35 °C. Evita los vientos fuertes que pueden dañar sus grandes hojas y flores.</p>
+              </div>
+              <div class="care-card">
+                <div class="care-icon"><i class="fa-solid fa-mountain"></i></div>
+                <h4>2. Suelo y Sustrato</h4>
+                <p>Requieren suelos ricos, poco compactos y con pH ligeramente ácido (ideal para plantas de tierra franca o sustrato para camelias). Necesitan un excelente drenaje.</p>
+              </div>
+              <div class="care-card">
+                <div class="care-icon"><i class="fa-solid fa-droplet"></i></div>
+                <h4>3. Riego</h4>
+                <p>El sustrato debe mantenerse uniformemente húmedo, especialmente durante los periodos secos. No toleran las sequías prolongadas.</p>
+              </div>
+              <div class="care-card">
+                <div class="care-icon"><i class="fa-solid fa-code-fork"></i></div>
+                <h4>4. Propagación</h4>
+                <p>Se pueden reproducir por semillas (método más tardado) o por esquejes, introduciendo una rama cortada directamente en tierra húmeda bajo condiciones de humedad controlada.</p>
+              </div>
+              <div class="care-card">
+                <div class="care-icon"><i class="fa-solid fa-layer-group"></i></div>
+                <h4>5. Mantenimiento</h4>
+                <p>Cubre la base con mantillo (acolchado) para conservar la humedad, cuidando de no tapar el tallo.</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+
+      <!-- ================= PANEL DUDAS ================= -->
+      <section id="panel-dudas" class="content-panel">
+        <h2 class="panel-title">Dudas e Inquietudes</h2>
+        <p class="panel-subtitle">Comparte tus preguntas con la comunidad y cultiva al ritmo de la música.</p>
+
+        <div class="dudas-two-cols">
+          
+          <!-- Columna Izquierda: Foro de Preguntas -->
+          <div class="forum-col">
+            <div class="glass-card">
+              <h3 class="card-title"><i class="fa-solid fa-comments"></i> Haz tu Pregunta</h3>
+              
+              <!-- Formulario de Preguntas con integración de FormSubmit -->
+              <form id="forum-form" class="forum-form" target="hidden-iframe" action="https://formsubmit.co/mariacami0910@gmail.com" method="POST">
+                <div class="form-group">
+                  <label for="user-name">Nombre</label>
+                  <input type="text" id="user-name" name="name" placeholder="Tu nombre" required>
+                </div>
+                
+                <div class="form-group">
+                  <label for="user-email">Correo Electrónico</label>
+                  <input type="email" id="user-email" name="email" placeholder="Tu correo electrónico" required>
+                </div>
+
+                <div class="form-group">
+                  <label for="question-text">Pregunta o Inquietud</label>
+                  <div class="input-voice-wrapper">
+                    <textarea id="question-text" name="message" rows="4" placeholder="¿Qué duda tienes sobre tu cultivo?" required></textarea>
+                    
+                    <!-- Funcionalidad Móvil 1: Dictado por voz (Speech-to-Text) -->
+                    <button type="button" id="btn-voice" class="btn-voice" title="Dictar con voz (Funcionalidad Móvil)" aria-label="Activar reconocimiento de voz">
+                      <i class="fa-solid fa-microphone"></i>
+                    </button>
+                  </div>
+                  <span class="voice-status" id="voice-status">Presiona el micrófono para dictar</span>
+                </div>
+
+                <!-- FormSubmit options to prevent redirects -->
+                <input type="hidden" name="_next" value="">
+                <input type="hidden" name="_subject" value="Nueva pregunta en Arrullo PWA">
+                <input type="hidden" name="_captcha" value="false">
+
+                <button type="submit" class="btn btn-accent btn-block" id="btn-submit-question">
+                  <i class="fa-solid fa-paper-plane"></i> Publicar y Notificar
+                </button>
+              </form>
+            </div>
+
+            <!-- Listado de Preguntas y Respuestas -->
+            <div class="questions-list-wrapper">
+              <h3>Preguntas de la Comunidad</h3>
+              <div id="questions-list" class="questions-list">
+                <!-- Se cargará dinámicamente con JS (LocalStorage) -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Columna Derecha: Spotify & Compartir -->
+          <div class="spotify-col">
+            <div class="glass-card text-center">
+              <h3 class="card-title"><i class="fa-brands fa-spotify"></i> Música para Cultivar</h3>
+              <p class="playlist-intro">Cultivar con música estimula el crecimiento de tus plantas y te brinda paz.</p>
+              
+              <!-- Spotify Embedded Player -->
+              <div class="spotify-player-container">
+                <iframe src="https://open.spotify.com/embed/playlist/6o4E7PoIs51VG2OfoiG9EH?utm_source=generator" 
+                        width="100%" height="352" frameborder="0" allowfullscreen="" 
+                        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" 
+                        loading="lazy"></iframe>
+              </div>
+
+              <!-- Spotify QR Code -->
+              <div class="qr-container">
+                <p class="qr-label">Escanea la Playlist</p>
+                <div class="qr-box">
+                  <img id="spotify-qr" src="" alt="Spotify Playlist QR Code">
+                </div>
+              </div>
+
+              <!-- Funcionalidad Móvil 2: Compartir Nativo -->
+              <div class="share-actions">
+                <button id="btn-share-app" class="btn btn-share">
+                  <i class="fa-solid fa-share-nodes"></i> Compartir Aplicación
+                </button>
+                <button id="btn-share-playlist" class="btn btn-share btn-share-alt">
+                  <i class="fa-brands fa-spotify"></i> Compartir Playlist
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+      <p>&copy; 2026 Arrullo. Diseñado con amor en Colombia.</p>
+      <div id="pwa-install-container" class="pwa-install-banner">
+        <span>¡Instala la App en tu pantalla de inicio!</span>
+        <button id="btn-pwa-install" class="btn btn-accent btn-sm">Instalar</button>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- ================= MODALES DE DETALLE (PANEL INICIO) ================= -->
+  <!-- Hortensias Modal -->
+  <div class="modal" id="modal-hortensias" role="dialog" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content glass-card">
+        <button class="modal-close" aria-label="Cerrar modal">&times;</button>
+        <div class="modal-body">
+          <div class="modal-header-img">
+            <img src="imagenes/hortencias.jpg" alt="Hortensias">
+            <h2>Hortensias</h2>
+          </div>
+          <div class="modal-text">
+            <p class="scientific-name">Hydrangea macrophylla</p>
+            <hr>
+            <p>Las hortensias (<strong>Hydrangea macrophylla</strong>) son plantas nativas de Asia conocidas por sus densas inflorescencias en forma de esfera.</p>
+            <p>En Colombia se producen principalmente para la exportación y el mercado local, destacando las variedades blancas, rosadas y las azules (que son las más apetecidas internacionalmente).</p>
+            <div class="modal-accent-box">
+              <i class="fa-solid fa-award"></i> <strong>Orgullo Colombiano:</strong> Su exportación es un pilar importante para la floricultura nacional, gracias a las condiciones climáticas de nuestras zonas de montaña.
+            </div>
+          </div>
+          <button class="btn btn-accent btn-close-modal">Entendido</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Rosas Modal -->
+  <div class="modal" id="modal-rosas" role="dialog" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content glass-card">
+        <button class="modal-close" aria-label="Cerrar modal">&times;</button>
+        <div class="modal-body">
+          <div class="modal-header-img">
+            <img src="imagenes/rosas.jpg" alt="Rosas">
+            <h2>Rosas Colombianas</h2>
+          </div>
+          <div class="modal-text">
+            <p class="scientific-name">Rosa L.</p>
+            <hr>
+            <p>Las rosas colombianas son arbustos espinosos de la familia de las rosáceas famosos mundialmente por sus largos y rectos tallos, pétalos aterciopelados y gran durabilidad.</p>
+            <p>Cultivadas principalmente en la <strong>Sabana de Bogotá</strong>, prosperan gracias al clima ecuatorial de altura, que proporciona luz constante y noches frescas ideales para su desarrollo.</p>
+            <div class="modal-accent-box">
+              <i class="fa-solid fa-globe"></i> <strong>Reconocimiento Global:</strong> La rosa de exportación colombiana es catalogada como una de las mejores del mundo por su calidad, intensidad de color y tallos de gran tamaño.
+            </div>
+          </div>
+          <button class="btn btn-accent btn-close-modal">Entendido</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Magnolia Modal -->
+  <div class="modal" id="modal-magnolia" role="dialog" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content glass-card">
+        <button class="modal-close" aria-label="Cerrar modal">&times;</button>
+        <div class="modal-body">
+          <div class="modal-header-img">
+            <img src="imagenes/magnolia.jpg" alt="Magnolia">
+            <h2>Magnolias</h2>
+          </div>
+          <div class="modal-text">
+            <p class="scientific-name">Magnoliaceae</p>
+            <hr>
+            <p>Las magnolias son árboles y arbustos de la familia <strong>Magnoliaceae</strong> apreciados por su follaje denso y grandes flores perfumadas.</p>
+            <p>Colombia posee varias especies nativas y endémicas (como la <em>Magnolia hernandezii</em>, <em>cespedesii</em> y <em>caricifragrans</em>), muchas en peligro crítico de extinción. Requieren climas templados o fríos y suelos ricos y ácidos.</p>
+            <div class="modal-accent-box">
+              <i class="fa-solid fa-leaf"></i> <strong>Esfuerzo de Conservación:</strong> El cultivo y propagación de estas especies en jardines y reservas es vital para proteger su biodiversidad y salvarlas de la extinción.
+            </div>
+          </div>
+          <button class="btn btn-accent btn-close-modal">Entendido</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="alert">Mensaje de notificación</div>
+
+  <!-- Hidden iframe for FormSubmit redirection prevention -->
+  <iframe name="hidden-iframe" id="hidden-iframe" style="display:none;"></iframe>
+
+  <script src="app.js"></script>
+</body>
+</html>

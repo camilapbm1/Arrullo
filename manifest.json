@@ -1,0 +1,24 @@
+{
+  "name": "Arrullo - Cultivo de Flora Colombiana",
+  "short_name": "Arrullo",
+  "description": "Aprende sobre el cultivo de flora colombiana: hortensias, rosas y magnolias. Consejos de expertos y música para cultivar.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#121212",
+  "theme_color": "#1a1a1a",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "./imagenes/inicio.jpg",
+      "sizes": "736x736",
+      "type": "image/jpeg",
+      "purpose": "any"
+    },
+    {
+      "src": "./imagenes/dudas.jpg",
+      "sizes": "500x500",
+      "type": "image/jpeg",
+      "purpose": "maskable"
+    }
+  ]
+}

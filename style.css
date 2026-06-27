@@ -1,0 +1,1187 @@
+/* ==========================================================================
+   ARRULLO PWA - HOJA DE ESTILOS GENERALES (CSS)
+   ========================================================================== */
+
+/* Variables del Sistema de Diseño */
+:root {
+  --primary-font: 'Playfair Display', serif;
+  --secondary-font: 'Montserrat', sans-serif;
+  
+  /* Paleta de Colores Premium */
+  --bg-dark-glass: rgba(18, 18, 18, 0.82);
+  --bg-glass-card: rgba(25, 25, 25, 0.75);
+  --border-glass: rgba(255, 255, 255, 0.1);
+  --border-glass-light: rgba(255, 255, 255, 0.05);
+  
+  --accent-rose: #e5a4b4;       /* Rosa suave principal */
+  --accent-rose-glow: rgba(229, 164, 180, 0.4);
+  --accent-gold: #e5c158;       /* Oro elegante */
+  --accent-gold-glow: rgba(229, 193, 88, 0.3);
+  --accent-green: #7da282;      /* Verde botánico */
+  
+  --text-primary: #ffffff;
+  --text-muted: #d0d0d0;
+  --text-dark: #121212;
+  
+  --transition-smooth: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+  --shadow-premium: 0 15px 35px rgba(0, 0, 0, 0.4);
+  --shadow-inner: inset 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* Reset y Reglas Básicas */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  width: 100%;
+  min-height: 100vh;
+  font-family: var(--secondary-font);
+  color: var(--text-primary);
+  background-color: #0b0b0b;
+  overflow-x: hidden;
+}
+
+/* Fondo Fijo Granulado Espiral (fondo.jpg) */
+.background-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url('imagenes/fondo.jpg');
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-attachment: fixed;
+  z-index: -10;
+  filter: brightness(0.85) contrast(1.05);
+}
+
+/* Contenedor Principal */
+.app-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+/* ==========================================================================
+   HEADER & SLOGAN
+   ========================================================================== */
+.app-header {
+  text-align: center;
+  margin: 20px 0 30px;
+  padding: 20px 10px;
+}
+
+.app-header .logo {
+  font-family: var(--primary-font);
+  font-size: 3.5rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: var(--text-primary);
+  text-shadow: 0 4px 15px rgba(0, 0, 0, 0.6);
+  margin-bottom: 8px;
+  display: inline-block;
+  position: relative;
+}
+
+.app-header .logo::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 20%;
+  width: 60%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--accent-rose), transparent);
+}
+
+.app-header .slogan {
+  font-family: var(--primary-font);
+  font-size: 1.3rem;
+  font-style: italic;
+  color: var(--accent-rose);
+  text-shadow: 0 2px 5px rgba(0, 0, 0, 0.4);
+}
+
+/* ==========================================================================
+   NAVIGATION MENU (Con Imágenes de Botones)
+   ========================================================================== */
+.app-nav {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  margin-bottom: 40px;
+}
+
+.nav-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-decoration: none;
+  outline: none;
+  transition: var(--transition-smooth);
+}
+
+/* Contenedor de la Imagen del Botón - Cuadrado Blanco */
+.nav-img-wrapper {
+  width: 90px;
+  height: 90px;
+  background-color: #ffffff;
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+  transition: var(--transition-smooth);
+  border: 4px solid transparent;
+  padding: 8px;
+}
+
+.nav-btn-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: var(--transition-smooth);
+}
+
+.nav-label {
+  margin-top: 10px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  transition: var(--transition-smooth);
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+/* Estados Hover y Active */
+.nav-btn:hover .nav-img-wrapper {
+  transform: translateY(-8px) scale(1.03);
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.6);
+  border-color: rgba(255, 255, 255, 0.6);
+}
+
+.nav-btn:hover .nav-label {
+  color: var(--text-primary);
+}
+
+.nav-btn.active .nav-img-wrapper {
+  transform: translateY(-6px);
+  border-color: var(--accent-rose);
+  box-shadow: 0 0 25px var(--accent-rose-glow), 0 10px 25px rgba(0, 0, 0, 0.5);
+}
+
+.nav-btn.active .nav-label {
+  color: var(--accent-rose);
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   PANELS BASE
+   ========================================================================== */
+.app-content {
+  position: relative;
+  flex: 1;
+}
+
+.content-panel {
+  display: none;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.content-panel.active {
+  display: block;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.panel-title {
+  font-family: var(--primary-font);
+  font-size: 2.2rem;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 10px;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+}
+
+.panel-subtitle {
+  font-size: 1rem;
+  color: var(--text-muted);
+  text-align: center;
+  margin-bottom: 35px;
+  font-weight: 300;
+  letter-spacing: 0.5px;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ==========================================================================
+   PANEL INICIO - TARJETAS DE PLANTAS
+   ========================================================================== */
+.plants-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+  padding: 10px 0;
+}
+
+.plant-card {
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+}
+
+/* Contenedor Superior Blanco para la Imagen */
+.plant-img-container {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background-color: #ffffff;
+  border-radius: 20px 20px 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+  padding: 15px;
+  transition: var(--transition-smooth);
+}
+
+.plant-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: var(--transition-smooth);
+}
+
+.plant-overlay-hover {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(18, 18, 18, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: var(--transition-smooth);
+}
+
+.plant-overlay-hover span {
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #ffffff;
+  background: rgba(0, 0, 0, 0.7);
+  padding: 10px 20px;
+  border-radius: 30px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  transform: translateY(15px);
+  transition: var(--transition-smooth);
+}
+
+/* Contenedor Inferior Oscuro Glassmorphic */
+.plant-info {
+  background: var(--bg-glass-card);
+  backdrop-filter: blur(15px);
+  border: 1px solid var(--border-glass);
+  border-top: none;
+  padding: 25px;
+  border-radius: 0 0 20px 20px;
+  box-shadow: var(--shadow-premium);
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  transition: var(--transition-smooth);
+}
+
+.plant-info h3 {
+  font-family: var(--primary-font);
+  font-size: 1.6rem;
+  font-weight: 600;
+  margin-bottom: 10px;
+  color: var(--text-primary);
+}
+
+.plant-brief {
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+  margin-bottom: 20px;
+  flex: 1;
+}
+
+/* Botones */
+.btn {
+  font-family: var(--secondary-font);
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding: 12px 20px;
+  border-radius: 30px;
+  border: none;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.btn-primary {
+  background: transparent;
+  color: var(--accent-rose);
+  border: 1.5px solid var(--accent-rose);
+}
+
+.btn-primary:hover {
+  background: var(--accent-rose);
+  color: var(--text-dark);
+  box-shadow: 0 5px 15px var(--accent-rose-glow);
+}
+
+.btn-accent {
+  background: var(--accent-rose);
+  color: var(--text-dark);
+}
+
+.btn-accent:hover {
+  background: #ffffff;
+  color: var(--text-dark);
+  box-shadow: 0 8px 25px rgba(255, 255, 255, 0.4);
+}
+
+.btn-block {
+  width: 100%;
+}
+
+.btn-sm {
+  font-size: 0.8rem;
+  padding: 8px 15px;
+}
+
+/* Efectos Hover Card Completo */
+.plant-card:hover {
+  transform: translateY(-8px);
+}
+
+.plant-card:hover .plant-img-container {
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5);
+}
+
+.plant-card:hover .plant-img {
+  transform: scale(1.05);
+}
+
+.plant-card:hover .plant-overlay-hover {
+  opacity: 1;
+}
+
+.plant-card:hover .plant-overlay-hover span {
+  transform: translateY(0);
+}
+
+.plant-card:hover .plant-info {
+  border-color: rgba(255, 255, 255, 0.2);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+}
+
+/* ==========================================================================
+   PANEL CUIDADOS - PESTAÑAS Y ASPECTOS
+   ========================================================================== */
+.cuidados-tabs-nav {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.tab-btn {
+  background: rgba(25, 25, 25, 0.5);
+  border: 1px solid var(--border-glass-light);
+  backdrop-filter: blur(10px);
+  color: var(--text-muted);
+  font-family: var(--secondary-font);
+  font-weight: 500;
+  font-size: 0.95rem;
+  padding: 12px 28px;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+}
+
+.tab-btn:hover {
+  color: var(--text-primary);
+  background: rgba(25, 25, 25, 0.8);
+}
+
+.tab-btn.active {
+  background: var(--accent-rose);
+  color: var(--text-dark);
+  font-weight: 600;
+  border-color: var(--accent-rose);
+  box-shadow: 0 5px 15px var(--accent-rose-glow);
+}
+
+.cuidados-pane {
+  display: none;
+  opacity: 0;
+  transform: scale(0.98);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.cuidados-pane.active {
+  display: block;
+  opacity: 1;
+  transform: scale(1);
+}
+
+.care-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+  margin-bottom: 20px;
+}
+
+/* Dos últimas tarjetas en la segunda fila centradas */
+.care-grid > *:nth-child(4) {
+  grid-column: span 1;
+}
+
+.care-card {
+  background: var(--bg-glass-card);
+  backdrop-filter: blur(15px);
+  border: 1px solid var(--border-glass);
+  border-radius: 20px;
+  padding: 25px;
+  box-shadow: var(--shadow-premium);
+  transition: var(--transition-smooth);
+}
+
+.care-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.care-icon {
+  width: 50px;
+  height: 50px;
+  background: rgba(229, 164, 180, 0.15);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  color: var(--accent-rose);
+  margin-bottom: 20px;
+  border: 1px solid rgba(229, 164, 180, 0.25);
+}
+
+.care-card h4 {
+  font-family: var(--primary-font);
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-bottom: 12px;
+  color: #ffffff;
+}
+
+.care-card p {
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+/* Adaptación para que la grilla de 5 ítems quede armónica */
+@media (min-width: 992px) {
+  .care-grid {
+    grid-template-columns: repeat(6, 1fr);
+  }
+  .care-grid > *:nth-child(1),
+  .care-grid > *:nth-child(2),
+  .care-grid > *:nth-child(3) {
+    grid-column: span 2;
+  }
+  .care-grid > *:nth-child(4) {
+    grid-column: 2 / span 2;
+  }
+  .care-grid > *:nth-child(5) {
+    grid-column: 4 / span 2;
+  }
+}
+
+/* ==========================================================================
+   PANEL DUDAS - FORO DE PREGUNTAS Y SPOTIFY
+   ========================================================================== */
+.dudas-two-cols {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 30px;
+  align-items: start;
+}
+
+.glass-card {
+  background: var(--bg-glass-card);
+  backdrop-filter: blur(15px);
+  border: 1px solid var(--border-glass);
+  border-radius: 20px;
+  padding: 30px;
+  box-shadow: var(--shadow-premium);
+  margin-bottom: 30px;
+}
+
+.card-title {
+  font-family: var(--primary-font);
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.card-title i {
+  color: var(--accent-rose);
+}
+
+/* Estilos del Formulario */
+.forum-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-group label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  color: var(--accent-rose);
+  text-transform: uppercase;
+}
+
+.form-group input,
+.form-group textarea {
+  font-family: var(--secondary-font);
+  font-size: 0.9rem;
+  color: var(--text-primary);
+  background: rgba(0, 0, 0, 0.4);
+  border: 1.5px solid var(--border-glass);
+  border-radius: 12px;
+  padding: 12px 15px;
+  outline: none;
+  transition: var(--transition-smooth);
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  border-color: var(--accent-rose);
+  box-shadow: 0 0 10px var(--accent-rose-glow);
+}
+
+/* Wrapper del Campo de Texto con Voz */
+.input-voice-wrapper {
+  position: relative;
+  display: flex;
+}
+
+.input-voice-wrapper textarea {
+  width: 100%;
+  padding-right: 50px;
+}
+
+.btn-voice {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  width: 38px;
+  height: 38px;
+  background: rgba(229, 164, 180, 0.2);
+  border: 1px solid rgba(229, 164, 180, 0.3);
+  color: var(--accent-rose);
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  transition: var(--transition-smooth);
+}
+
+.btn-voice:hover,
+.btn-voice.recording {
+  background: var(--accent-rose);
+  color: var(--text-dark);
+  box-shadow: 0 0 15px var(--accent-rose);
+  transform: scale(1.05);
+}
+
+.btn-voice.recording {
+  animation: pulse-recording 1.5s infinite;
+}
+
+@keyframes pulse-recording {
+  0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(229, 164, 180, 0.8); }
+  70% { transform: scale(1.08); box-shadow: 0 0 0 10px rgba(229, 164, 180, 0); }
+  100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(229, 164, 180, 0); }
+}
+
+.voice-status {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-top: 5px;
+  font-style: italic;
+  transition: var(--transition-smooth);
+}
+
+.voice-status.listening {
+  color: var(--accent-gold);
+  font-weight: 500;
+}
+
+/* Listado de Preguntas del Foro */
+.questions-list-wrapper {
+  margin-top: 10px;
+}
+
+.questions-list-wrapper h3 {
+  font-family: var(--primary-font);
+  font-size: 1.4rem;
+  margin-bottom: 20px;
+  border-left: 3px solid var(--accent-rose);
+  padding-left: 10px;
+}
+
+.questions-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.forum-item {
+  background: var(--bg-glass-card);
+  border: 1px solid var(--border-glass-light);
+  border-radius: 16px;
+  padding: 20px;
+  transition: var(--transition-smooth);
+}
+
+.forum-item:hover {
+  border-color: rgba(255, 255, 255, 0.15);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.forum-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.8rem;
+  color: var(--accent-rose);
+  margin-bottom: 8px;
+}
+
+.forum-user {
+  font-weight: 600;
+}
+
+.forum-date {
+  color: var(--text-muted);
+}
+
+.forum-question {
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: var(--text-primary);
+  margin-bottom: 12px;
+}
+
+.forum-answer {
+  background: rgba(0, 0, 0, 0.25);
+  border-left: 2px solid var(--accent-gold);
+  padding: 10px 15px;
+  border-radius: 0 8px 8px 0;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+.forum-answer-header {
+  font-weight: 600;
+  color: var(--accent-gold);
+  margin-bottom: 4px;
+}
+
+/* Columna Derecha - Spotify */
+.playlist-intro {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+  margin-bottom: 20px;
+}
+
+.spotify-player-container {
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+  margin-bottom: 25px;
+  background: #121212;
+  min-height: 352px;
+}
+
+/* Spotify QR Code */
+.qr-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.qr-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--accent-rose);
+  margin-bottom: 12px;
+}
+
+.qr-box {
+  width: 170px;
+  height: 170px;
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 12px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.qr-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Share Actions buttons */
+.share-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.btn-share {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text-primary);
+  border: 1px solid var(--border-glass);
+}
+
+.btn-share:hover {
+  background: #ffffff;
+  color: var(--text-dark);
+}
+
+.btn-share-alt {
+  border-color: var(--accent-rose);
+  color: var(--accent-rose);
+  background: rgba(229, 164, 180, 0.05);
+}
+
+.btn-share-alt:hover {
+  background: var(--accent-rose);
+  color: var(--text-dark);
+}
+
+/* ==========================================================================
+   MODALES DE CULTIVO (PANEL INICIO)
+   ========================================================================== */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(8px);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+
+.modal.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.modal-dialog {
+  width: 100%;
+  max-width: 600px;
+  transform: scale(0.9) translateY(20px);
+  transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.modal.active .modal-dialog {
+  transform: scale(1) translateY(0);
+}
+
+.modal-content {
+  position: relative;
+  overflow: hidden;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+}
+
+.modal-close {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  font-size: 2rem;
+  background: rgba(0, 0, 0, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 10;
+  transition: var(--transition-smooth);
+}
+
+.modal-close:hover {
+  background: var(--accent-rose);
+  color: var(--text-dark);
+  transform: rotate(90deg);
+}
+
+.modal-body {
+  overflow-y: auto;
+  padding-bottom: 30px;
+}
+
+/* Header de Imagen en el Modal */
+.modal-header-img {
+  width: 100%;
+  height: 250px;
+  background: #ffffff;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal-header-img img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.modal-header-img h2 {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: linear-gradient(0deg, rgba(0,0,0,0.85) 30%, transparent);
+  color: #ffffff;
+  padding: 25px 30px 15px;
+  font-family: var(--primary-font);
+  font-size: 2.2rem;
+}
+
+.modal-text {
+  padding: 30px;
+}
+
+.modal-text .scientific-name {
+  font-family: var(--primary-font);
+  font-size: 1.1rem;
+  font-style: italic;
+  color: var(--accent-rose);
+  margin-bottom: 15px;
+}
+
+.modal-text hr {
+  border: none;
+  height: 1px;
+  background: linear-gradient(90deg, var(--accent-rose), transparent);
+  margin-bottom: 20px;
+}
+
+.modal-text p {
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: var(--text-muted);
+  margin-bottom: 15px;
+}
+
+.modal-text strong {
+  color: #ffffff;
+}
+
+.modal-accent-box {
+  background: rgba(229, 164, 180, 0.1);
+  border-left: 3px solid var(--accent-rose);
+  border-radius: 0 8px 8px 0;
+  padding: 15px;
+  margin-top: 25px;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+.modal-accent-box i {
+  color: var(--accent-rose);
+  margin-right: 5px;
+}
+
+.btn-close-modal {
+  margin: 0 30px;
+  display: block;
+}
+
+/* ==========================================================================
+   TOAST NOTIFICATION
+   ========================================================================== */
+.toast {
+  position: fixed;
+  bottom: 25px;
+  left: 50%;
+  transform: translateX(-50%) translateY(100px);
+  background: rgba(25, 25, 25, 0.95);
+  border: 1.5px solid var(--accent-rose);
+  color: #ffffff;
+  padding: 15px 30px;
+  border-radius: 50px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+  z-index: 2000;
+  font-size: 0.9rem;
+  font-weight: 500;
+  pointer-events: none;
+  opacity: 0;
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.3s;
+}
+
+.toast.show {
+  transform: translateX(-50%) translateY(0);
+  opacity: 1;
+}
+
+/* ==========================================================================
+   FOOTER & PWA BANNER
+   ========================================================================== */
+.app-footer {
+  text-align: center;
+  margin-top: 50px;
+  padding: 30px 10px;
+  border-top: 1px solid var(--border-glass-light);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+}
+
+.app-footer p {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.pwa-install-banner {
+  display: none; /* Se activa mediante JS si la instalación es elegible */
+  align-items: center;
+  gap: 15px;
+  background: rgba(229, 164, 180, 0.15);
+  border: 1px solid var(--accent-rose);
+  padding: 10px 20px;
+  border-radius: 40px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+  animation: bounce-in 0.6s ease;
+}
+
+@keyframes bounce-in {
+  0% { transform: scale(0.8); opacity: 0; }
+  70% { transform: scale(1.05); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.pwa-install-banner span {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+/* ==========================================================================
+   MEDIA QUERIES (MOBILE RESPONSIVE DESIGN)
+   ========================================================================== */
+
+/* Tablets (pantallas menores a 992px) */
+@media (max-width: 991px) {
+  .plants-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+  
+  .care-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+  
+  .care-grid > *:nth-child(4) {
+    grid-column: span 1;
+  }
+  
+  .dudas-two-cols {
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 20px;
+  }
+}
+
+/* Celulares grandes y medianos (pantallas menores a 768px) */
+@media (max-width: 767px) {
+  .app-container {
+    padding: 15px;
+  }
+  
+  .app-header .logo {
+    font-size: 2.8rem;
+  }
+  
+  .app-header .slogan {
+    font-size: 1.1rem;
+  }
+  
+  .app-nav {
+    gap: 20px;
+  }
+  
+  .nav-img-wrapper {
+    width: 75px;
+    height: 75px;
+    border-radius: 14px;
+    padding: 6px;
+  }
+  
+  .nav-label {
+    font-size: 0.85rem;
+  }
+  
+  .plants-grid {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+  
+  .care-grid {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+  
+  .dudas-two-cols {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+  
+  .tab-btn {
+    padding: 10px 18px;
+    font-size: 0.88rem;
+  }
+  
+  .modal-dialog {
+    max-width: 100%;
+  }
+  
+  .modal-header-img {
+    height: 180px;
+  }
+  
+  .modal-header-img h2 {
+    font-size: 1.8rem;
+    padding: 15px 20px;
+  }
+  
+  .modal-text {
+    padding: 20px;
+  }
+  
+  .btn-close-modal {
+    margin: 0 20px;
+  }
+}
+
+/* Celulares pequeños (pantallas menores a 480px) */
+@media (max-width: 479px) {
+  .app-header .logo {
+    font-size: 2.2rem;
+  }
+  
+  .app-nav {
+    gap: 12px;
+  }
+  
+  .nav-img-wrapper {
+    width: 65px;
+    height: 65px;
+    border-radius: 12px;
+  }
+  
+  .nav-label {
+    font-size: 0.78rem;
+    letter-spacing: 0.5px;
+  }
+  
+  .cuidados-tabs-nav {
+    gap: 8px;
+  }
+  
+  .tab-btn {
+    padding: 8px 12px;
+    font-size: 0.8rem;
+  }
+  
+  .glass-card {
+    padding: 20px;
+  }
+  
+  .qr-box {
+    width: 150px;
+    height: 150px;
+  }
+  
+  .pwa-install-banner {
+    flex-direction: column;
+    text-align: center;
+    border-radius: 20px;
+    padding: 15px;
+  }
+}
